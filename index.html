@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everything Essence - Store Verification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* CSS resets และ fonts */
+        * { box-sizing: border-box; }
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Kanit', sans-serif;
+            background-color: #f4ece1;
+        }
+
+        .logo-display {
+            mix-blend-mode: multiply;
+            filter: contrast(1.1);
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        /* --- สไตล์หน้า Login --- */
+        #login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid #d7ccc8;
+        }
+
+        .login-logo {
+            max-width: 180px;
+            height: 100px;
+            margin-bottom: 10px;
+        }
+
+        .platform-name-display {
+            color: #5d4037;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            margin-top: 0;
+        }
+
+        .login-input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .login-input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #795548;
+            font-size: 0.95rem;
+        }
+
+        .login-input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d7ccc8;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .btn-login {
+            background-color: #5d4037;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        #login-error-message {
+            color: #d32f2f;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        /* --- สไตล์หน้า Main --- */
+        #main-page { display: none; }
+
+        header {
+            background-color: #5d4037;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Sidebar Menu */
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 200;
+            top: 0;
+            left: 0;
+            background-color: #ffffff;
+            overflow-x: hidden;
+            transition: 0.3s;
+            padding-top: 60px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar .closebtn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 30px;
+            text-decoration: none;
+            color: #5d4037;
+        }
+
+        .sidebar-content { padding: 20px; }
+
+        /* ส่วนตั้งค่าใน Sidebar */
+        .setting-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fdf5e6;
+            border-radius: 10px;
+            border: 1px dashed #8d6e63;
+            text-align: left;
+        }
+
+        .setting-section label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            color: #5d4037;
+            font-weight: 500;
+        }
+
+        .setting-section input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #d7ccc8;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .btn-upload-custom {
+            display: inline-block;
+            background: #8d6e63;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        #logo-upload { display: none; }
+
+        /* กล่องคอนเทนเนอร์หลัก */
+        .main-container {
+            padding-top: 120px;
+            padding-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-form {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid #d7ccc8;
+        }
+
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; color: #795548; font-size: 0.9rem; }
+        .input-group input { width: 100%; padding: 12px; border: 1px solid #d7ccc8; border-radius: 10px; }
+
+        .btn-submit {
+            background-color: #8d6e63;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 500;
+        }
+
+        /* Pop-up */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .overlay.active { display: flex; }
+        .popup { background: white; padding: 30px; border-radius: 20px; text-align: center; max-width: 380px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <div id="login-page">
+        <div class="login-container">
+            <img id="login-logo-img" src="https://files.catbox.moe/p97qsn.jpg" alt="Logo" class="login-logo logo-display">
+            <h1 class="platform-name-display platform-title-text">Everything Essence</h1>
+            
+            <div class="login-input-group">
+                <label>ชื่อผู้ใช้ (Username)</label>
+                <input type="text" id="username" value="Admin123">
+            </div>
+
+            <div class="login-input-group">
+                <label>รหัสผ่าน (Password)</label>
+                <input type="password" id="password" value="Admin123">
+            </div>
+
+            <button class="btn-login" onclick="login()">เข้าสู่ระบบ</button>
+            <div id="login-error-message">⚠️ ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+        </div>
+    </div>
+
+    <div id="main-page">
+        <header>
+            <div class="menu-btn" onclick="openNav()" style="cursor: pointer;">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="header-title platform-title-text">Everything Essence</div>
+            <div style="width: 24px;"></div> </header>
+
+        <div id="mySidebar" class="sidebar">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+            <div class="sidebar-content">
+                <div class="user-info" style="border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px;">
+                    <i class="fas fa-user-circle" style="font-size: 2.5rem; color: #8d6e63;"></i>
+                    <span class="username" style="margin-left: 10px; font-weight: 500;">Admin123</span>
+                </div>
+
+                <div class="setting-section">
+                    <label><i class="fas fa-edit"></i> ชื่อแพลตฟอร์ม</label>
+                    <input type="text" id="platform-name-input" placeholder="ระบุชื่อใหม่..." onkeyup="updatePlatformName(this.value)">
+                    
+                    <label><i class="fas fa-image"></i> โลโก้ (เฉพาะหน้า Login)</label>
+                    <label for="logo-upload" class="btn-upload-custom">เลือกรูปภาพใหม่</label>
+                    <input type="file" id="logo-upload" accept="image/*" onchange="handleLogoUpload(this)">
+                </div>
+
+                <a href="#" onclick="logout()" style="text-decoration: none; color: #d32f2f; display: block; margin-top: 30px; font-weight: 500;">
+                    <i class="fas fa-sign-out-alt"></i> ออกจากระบบ
+                </a>
+            </div>
+        </div>
+
+        <div class="main-container">
+            <div class="main-form">
+                <h2 style="color: #5d4037; margin-bottom: 25px;">อนุมัติสถานะร้านค้า</h2>
+                <div class="input-group">
+                    <label>ชื่อเจ้าของร้านค้า</label>
+                    <input type="text" placeholder="ระบุชื่อ-นามสกุล">
+                </div>
+                <div class="input-group">
+                    <label>Store Code</label>
+                    <input type="text" id="storeCodeInput" placeholder="เช่น Gems6971">
+                </div>
+                <div class="input-group">
+                    <label>ชื่อร้านค้า</label>
+                    <input type="text" placeholder="ระบุชื่อร้านค้าของคุณ">
+                </div>
+                <button class="btn-submit" onclick="showPopup()">อนุมัติการรับรองร้านค้า</button>
+            </div>
+        </div>
+
+        <div class="overlay" id="overlay">
+            <div class="popup">
+                <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: #d32f2f; margin-bottom: 20px;"></i>
+                <div style="color: #d32f2f; margin-bottom: 25px;">
+                    Store Code : <span id="popupStoreCode" style="font-weight: 700; text-decoration: underline;"></span> ไม่สามารถอนุมัติรับรองร้านค้าได้ เนื่องจากร้านค้าไม่เคยมีประวัติการซื้อ-ขายกับแพลตฟอร์ม
+                </div>
+                <button onclick="closePopup()" style="background: #5d4037; color: white; border: none; padding: 10px 25px; border-radius: 10px; cursor: pointer;">รับทราบ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // โหลดข้อมูลที่บันทึกไว้
+        window.onload = function() {
+            // โหลดโลโก้
+            const savedLogo = localStorage.getItem('customLogo');
+            if (savedLogo) {
+                document.getElementById('login-logo-img').src = savedLogo;
+            }
+            
+            // โหลดชื่อแพลตฟอร์ม
+            const savedName = localStorage.getItem('platformName');
+            if (savedName) {
+                applyPlatformName(savedName);
+                document.getElementById('platform-name-input').value = savedName;
+            }
+        };
+
+        // ฟังก์ชันอัปเดตชื่อแพลตฟอร์ม
+        function updatePlatformName(newName) {
+            const nameToApply = newName || "Everything Essence";
+            applyPlatformName(nameToApply);
+            localStorage.setItem('platformName', nameToApply);
+        }
+
+        function applyPlatformName(name) {
+            const elements = document.getElementsByClassName('platform-title-text');
+            for (let el of elements) {
+                el.innerText = name;
+            }
+        }
+
+        // ฟังก์ชันจัดการโลโก้
+        function handleLogoUpload(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const logoData = e.target.result;
+                    document.getElementById('login-logo-img').src = logoData;
+                    localStorage.setItem('customLogo', logoData);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // ระบบ Login/Nav ทั่วไป
+        function login() {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            if (u === 'Admin123' && p === 'Admin123') {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('main-page').style.display = 'block';
+            } else {
+                document.getElementById('login-error-message').style.display = 'block';
+            }
+        }
+
+        function logout() {
+            closeNav();
+            document.getElementById('main-page').style.display = 'none';
+            document.getElementById('login-page').style.display = 'flex';
+        }
+
+        function openNav() { document.getElementById("mySidebar").style.width = "250px"; }
+        function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
+
+        function showPopup() {
+            const code = document.getElementById('storeCodeInput').value;
+            document.getElementById('popupStoreCode').innerText = code || '[ไม่ได้ระบุ]';
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function closePopup() { document.getElementById('overlay').classList.remove('active'); }
+    </script>
+
+</body>
+</html>
