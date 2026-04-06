@@ -221,19 +221,114 @@
             font-weight: 500;
         }
 
-        /* Pop-up */
+        /* --- New Professional Pop-up Style --- */
         .overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(15px);
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 1000;
+            transition: all 0.3s ease;
         }
         .overlay.active { display: flex; }
-        .popup { background: white; padding: 30px; border-radius: 20px; text-align: center; max-width: 380px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        
+        .popup { 
+            background: white; 
+            width: 90%;
+            max-width: 420px; 
+            border-radius: 24px; 
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); 
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .popup-header {
+            background: #fdf2f2;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #fee2e2;
+        }
+
+        .popup-header i {
+            font-size: 3.5rem;
+            color: #ef4444;
+            margin-bottom: 10px;
+        }
+
+        .popup-header h3 {
+            margin: 0;
+            color: #991b1b;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .popup-body {
+            padding: 25px;
+            text-align: left;
+        }
+
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .reason-box {
+            color: #ef4444;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 5px;
+        }
+
+        .popup-footer {
+            padding: 0 25px 25px 25px;
+        }
+
+        .btn-confirm {
+            background: #5d4037;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-confirm:hover {
+            background: #3e2723;
+        }
+
     </style>
 </head>
 <body>
@@ -310,11 +405,23 @@
 
         <div class="overlay" id="overlay">
             <div class="popup">
-                <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: #d32f2f; margin-bottom: 20px;"></i>
-                <div style="color: #d32f2f; margin-bottom: 25px;">
-                    Store Code : <span id="popupStoreCode" style="font-weight: 700; text-decoration: underline;"></span> ไม่สามารถอนุมัติรับรองร้านค้าได้ เนื่องจากร้านค้าไม่เคยมีประวัติการซื้อ-ขายกับแพลตฟอร์ม
+                <div class="popup-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Verification Failed</h3>
                 </div>
-                <button onclick="closePopup()" style="background: #5d4037; color: white; border: none; padding: 10px 25px; border-radius: 10px; cursor: pointer;">รับทราบ</button>
+                <div class="popup-body">
+                    <div class="info-card">
+                        <div class="info-label">Store Identification</div>
+                        <div class="info-value">Code: <span id="popupStoreCode" style="text-decoration: underline; color: #b91c1c;"></span></div>
+                    </div>
+                    <div class="reason-box">
+                        <i class="fas fa-info-circle" style="margin-top: 3px;"></i>
+                        <span>ไม่สามารถดำเนินการอนุมัติได้ เนื่องจากร้านค้าดังกล่าวยังไม่มีประวัติการทำรายการซื้อ-ขายบนแพลตฟอร์มตามเงื่อนไขที่กำหนด</span>
+                    </div>
+                </div>
+                <div class="popup-footer">
+                    <button class="btn-confirm" onclick="closePopup()">รับทราบและปิดหน้าต่าง</button>
+                </div>
             </div>
         </div>
     </div>
@@ -322,13 +429,11 @@
     <script>
         // โหลดข้อมูลที่บันทึกไว้
         window.onload = function() {
-            // โหลดโลโก้
             const savedLogo = localStorage.getItem('customLogo');
             if (savedLogo) {
                 document.getElementById('login-logo-img').src = savedLogo;
             }
             
-            // โหลดชื่อแพลตฟอร์ม
             const savedName = localStorage.getItem('platformName');
             if (savedName) {
                 applyPlatformName(savedName);
@@ -336,7 +441,6 @@
             }
         };
 
-        // ฟังก์ชันอัปเดตชื่อแพลตฟอร์ม
         function updatePlatformName(newName) {
             const nameToApply = newName || "Everything Essence";
             applyPlatformName(nameToApply);
@@ -350,7 +454,6 @@
             }
         }
 
-        // ฟังก์ชันจัดการโลโก้
         function handleLogoUpload(input) {
             const file = input.files[0];
             if (file) {
@@ -364,7 +467,6 @@
             }
         }
 
-        // ระบบ Login/Nav ทั่วไป
         function login() {
             const u = document.getElementById('username').value;
             const p = document.getElementById('password').value;
@@ -387,7 +489,7 @@
 
         function showPopup() {
             const code = document.getElementById('storeCodeInput').value;
-            document.getElementById('popupStoreCode').innerText = code || '[ไม่ได้ระบุ]';
+            document.getElementById('popupStoreCode').innerText = code || 'Not Specified';
             document.getElementById('overlay').classList.add('active');
         }
 
